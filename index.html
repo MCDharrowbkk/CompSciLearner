@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Harrow CS Learning Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <a class="brand" href="#dashboard" aria-label="Harrow CS Learning Hub">
+          <span class="crest" aria-hidden="true">H</span>
+          <span>
+            <strong>Harrow CS</strong>
+            <small>Learning Hub</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a href="#dashboard" class="nav-link active" data-view-link="dashboard">
+            <span aria-hidden="true">⌂</span>
+            Dashboard
+          </a>
+          <a href="#assignments" class="nav-link" data-view-link="assignments">
+            <span aria-hidden="true">□</span>
+            Assignments
+          </a>
+          <a href="#insights" class="nav-link" data-view-link="insights">
+            <span aria-hidden="true">◌</span>
+            Insights
+          </a>
+          <a href="#library" class="nav-link" data-view-link="library">
+            <span aria-hidden="true">▤</span>
+            CS Library
+          </a>
+        </nav>
+
+        <section class="course-card">
+          <p class="eyebrow">Current Course</p>
+          <h2>IGCSE Computer Science</h2>
+          <p>Year 10 · Set 1</p>
+          <div class="mini-meter" aria-label="Course completion 68%">
+            <span style="width: 68%"></span>
+          </div>
+          <strong>68% on track</strong>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Harrow International School Bangkok</p>
+            <h1 id="viewTitle">Good afternoon, Mr Shah</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="role-switch">
+              <span>Teacher</span>
+              <input id="roleToggle" type="checkbox" />
+              <span class="switch" aria-hidden="true"></span>
+              <span>Student</span>
+            </label>
+            <button class="google-button" id="googleButton" type="button">
+              <span class="google-mark" aria-hidden="true">G</span>
+              Sign in with Google
+            </button>
+          </div>
+        </header>
+
+        <section class="notice">
+          <strong>Prototype mode</strong>
+          <span>Static GitHub Pages frontend with mock data. Supabase auth and database hooks are marked in the code.</span>
+        </section>
+
+        <section class="view active" id="dashboard" aria-labelledby="dashboardHeading">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">Computer Science · Week 12</p>
+              <h2 id="dashboardHeading">Assignment momentum</h2>
+              <p>Track independent reading, exam-style questions, programming tasks, and students who need a quiet nudge.</p>
+            </div>
+            <div class="hero-metrics">
+              <article>
+                <strong>84%</strong>
+                <span>Submitted</span>
+              </article>
+              <article>
+                <strong>11</strong>
+                <span>Need review</span>
+              </article>
+              <article>
+                <strong>6</strong>
+                <span>Late risks</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel assignments-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Assignment Basket</p>
+                  <h2>Due soon</h2>
+                </div>
+                <button class="icon-button" type="button" aria-label="Create assignment">＋</button>
+              </div>
+              <div id="assignmentList" class="assignment-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Class Snapshot</p>
+                  <h2>Progress by unit</h2>
+                </div>
+              </div>
+              <div class="unit-list" id="unitList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="assignments" aria-labelledby="assignmentsHeading">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Create and Manage</p>
+              <h2 id="assignmentsHeading">Assignments</h2>
+            </div>
+            <button class="primary-button" type="button">Create Assignment</button>
+          </div>
+          <div class="assignment-workbench">
+            <form class="composer" id="assignmentForm">
+              <label>
+                Assignment title
+                <input name="title" value="Trace tables and dry runs" />
+              </label>
+              <label>
+                Type
+                <select name="type">
+                  <option>Reading</option>
+                  <option selected>Quiz</option>
+                  <option>Code task</option>
+                  <option>Reflection</option>
+                </select>
+              </label>
+              <label>
+                Due date
+                <input name="due" type="date" value="2026-06-16" />
+              </label>
+              <label>
+                Instructions
+                <textarea name="instructions">Complete the worked examples, then answer the five trace-table questions.</textarea>
+              </label>
+              <button class="primary-button" type="submit">Preview Assignment</button>
+            </form>
+            <div class="preview-card" id="assignmentPreview"></div>
+          </div>
+        </section>
+
+        <section class="view" id="insights" aria-labelledby="insightsHeading">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Insights</p>
+              <h2 id="insightsHeading">Last activity</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Insight view">
+              <button class="selected" type="button">Students</button>
+              <button type="button">Questions</button>
+              <button type="button">Units</button>
+            </div>
+          </div>
+          <div class="student-table" id="studentTable"></div>
+        </section>
+
+        <section class="view" id="library" aria-labelledby="libraryHeading">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Curriculum Library</p>
+              <h2 id="libraryHeading">CS Library</h2>
+            </div>
+          </div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
